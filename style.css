@@ -1,0 +1,340 @@
+/* style.css */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    object-fit: cover;
+}
+
+header {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 5;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin: 0 10px;
+}
+
+.main-nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.main-nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.main-nav ul li .boutique {
+    background-color: #00bfff;
+    padding: 4px 8px;
+    border-radius: 3px;
+    color: #000;
+}
+
+.logo img {
+    height: 50px;
+}
+
+#loginArea {
+    position: relative;
+}
+
+/* login buttons removed */
+
+#loginArea span {
+    font-size: 16px;
+    color: #fff;
+}
+
+.hero {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    z-index: 4;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    text-shadow: 2px 2px 5px #000;
+    margin: 0;
+}
+
+.hero-button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    background-color: #ff0066;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.hero-button:hover {
+    background-color: #e6005c;
+}
+
+.online-status {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.online-status::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: limegreen;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* server modal */
+.server-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+.server-modal.hidden { display: none; }
+.server-modal-content {
+    position: relative;
+    background: #0f1720;
+    color: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    width: 800px;
+    max-width: 95%;
+}
+.close-modal {
+    position: absolute;
+    right: 14px;
+    top: 8px;
+    background: transparent;
+    color: #fff;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+.server-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+.server-left {
+    background: #0b0b0b;
+    padding: 16px;
+    border-radius: 6px;
+}
+.server-left label { display: block; color: #bbb; margin-top: 8px; }
+.server-left input { width: 100%; padding: 8px; margin-top: 6px; background: #111; color: #fff; border: 1px solid #333; }
+#copyIpBtn { margin-top: 10px; padding: 8px; background: #00bfff; border: none; color: #000; cursor: pointer; width: 100%; border-radius:4px; }
+.server-right ol { padding-left: 0; }
+.server-right li { background: #111; padding: 10px; margin-bottom: 10px; border-radius: 6px; list-style: none; }
+
+/* youtube modal */
+.youtube-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+.youtube-modal.hidden { display: none; }
+.youtube-modal-content {
+    position: relative;
+    background: #fff;
+    color: #000;
+    padding: 30px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 95%;
+    text-align: center;
+}
+.youtube-modal-content h2 { margin-top: 0; font-size: 1.3rem; }
+.youtube-modal-content .close-modal { color: #000; }
+.channel-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+.channel-btn {
+    padding: 10px 20px;
+    background-color: #ff0066;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+}
+.channel-btn:hover { background-color: #e6005c; }
+
+.player-list {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    color: #000;
+    z-index: 6;
+    display: none;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+
+    width: 300px;        /* largeur plus petite */
+    max-height: 400px;   /* limite la hauteur */
+    overflow-y: auto;    /* scroll si trop de joueurs */
+}
+
+.player-list li {
+    margin-bottom: 4px;
+    font-size: 0.85rem; /* texte plus petit */
+}
+
+.player-list h2 {
+    margin: 0 0 10px;
+}
+
+.player-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.player-list li {
+    margin-bottom: 5px;
+    font-size: 1rem;
+    display: block;
+}
+
+.role {
+    margin-left: 8px;
+    font-size: 0.9rem;
+}
+
+.role.owner { color: blue; }
+.role.moderator { color: red; }
+.role.booster { color: #8A2BE2; }
+.role.dev { color: #00CED1; }
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.hidden {
+    display: none;
+}
+
+/* modals */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+}
+
+.modal-content label {
+    margin-top: 10px;
+}
+
+.modal-content input {
+    padding: 6px;
+    font-size: 14px;
+}
+
+.modal-content button {
+    margin-top: 15px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.small {
+    font-size: 12px;
+    text-align: center;
+}
+
+.blue {
+    color: blue;
+}
+
+.link {
+    text-decoration: underline;
+    cursor: pointer;
+}

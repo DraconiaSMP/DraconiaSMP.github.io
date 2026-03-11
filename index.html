@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serveur Minecraft</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- video de fond -->
+    <video id="bgVideo" autoplay muted loop>
+        <source src="0228.mp4" type="video/mp4" />
+        Votre navigateur ne supporte pas les vidéos HTML5.
+    </video>
+
+    <!-- header contenant le logo, nav et bouton/login -->
+    <header>
+        <div class="logo">
+            <img src="LOGO.png" alt="Logo" />
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#" id="homeLink">Accueil</a></li>
+                <li><a href="#" id="playerListLink">Liste de joueurs</a></li>
+                <li><a href="#" id="youtubeLink">Youtube</a></li>
+                <li><a href="https://discord.gg/Nx5qudQBPW" target="_blank">Communauté</a></li>
+            </ul>
+        </nav>
+        <!-- login/register removed -->
+        <div id="loginArea"></div>
+    </header>
+
+    <!-- hero section overlay -->
+    <section class="hero">
+        <h1>Draconia Smp</h1>
+        <button class="hero-button">Jouer maintenant</button>
+    </section>
+
+    <!-- server join modal -->
+    <div id="serverModal" class="server-modal hidden">
+        <div class="server-modal-content">
+            <button class="close-modal" id="closeServerModal">×</button>
+            <h2>COMMENT NOUS REJOINDRE?</h2>
+            <div class="server-grid">
+                <div class="server-left">
+                    <label>Server Name</label>
+                    <input readonly value="Draconia Smp" />
+                    <label>Server Address</label>
+                    <input id="serverIp" readonly value="draconiasmp.hosterfy.eu" />
+                    <button id="copyIpBtn">Copier ip du serveur</button>
+                </div>
+                <div class="server-right">
+                    <ol>
+                        <li>Attention n'oublie pas de rejoindre en <strong>1.21.11</strong> !</li>
+                        <li>Dans le menu principal "Multijoueur" colle l'adresse ip: <strong>draconiasmp.hosterfy.eu</strong></li>
+                        <li>Il te reste plus qu'à cliquer sur <strong>Rejoindre</strong>!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- youtube channel selection modal -->
+    <div id="youtubeModal" class="youtube-modal hidden">
+        <div class="youtube-modal-content">
+            <button class="close-modal" id="closeYoutubeModal">×</button>
+            <h2>Quelle chaîne souhaite tu voir ?</h2>
+            <div class="channel-options">
+                <button class="channel-btn" id="channelWhymycat">Whymycat🐱</button>
+                <button class="channel-btn" id="channelMrpinguin">Mrpinguin🐧</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- liste des joueurs -->
+    <section class="player-list">
+        <h2>Joueurs</h2>
+        <ul>
+            <li>Mrpinguin🐧 <span class="role owner">Owner</span> <span class="role moderator">Moderateur</span></li>
+            <li>Whymycat <span class="role booster">Booster🔮</span> <span class="role dev">Developper💻</span></li>
+            <li>ThsFly334 <span class="ADMINISTRATEUR">    Admin💻</span> <span class="role dev"></span></li>
+            <li>Yannouuzz 絆 <span class="ADMINISTRATEUR"> Modérateur</span> <span class="role dev"></span></li>
+            <li>Kursulike<span class="ADMINISTRATEUR"> Partenaire</span> <span class="role dev"></span></li>
+            <li>S…<span class="ADMINISTRATEUR"> Partenaire</span> <span class="role dev"></span></li>
+            <li>Damon Le Big<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Alex<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>arcka<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>arendiuz<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Azuki<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Fusty :3<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>hery<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Kuroko<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>LaBrique_gaming<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>malek stone<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Mineox_yt<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>RouZox_-0<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>slayzen<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Viukaa<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>YTB-ZRILL_LE<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Gorilla<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Pixel_du_93<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>rx_riox<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Shadowtechno<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Skil_chat<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>SZN Rxphe<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Tada<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Thebeastgamer<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Tryharder<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>TSHmineoloicyt<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Vaxel<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Vertigo<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Vexaay<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Warfare<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Woozy<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Neyox<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Alexandre<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>Rafael | Alex<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+            <li>NYDRAX<span class="Membre"> Membre</span> <span class="role dev"></span></li>
+        </ul>
+    </section>
+
+
+    <script src="script.js"></script>
+</body>
+
+<style>
+    p {
+        text-align: center;
+    }
+</style>
+</html>
